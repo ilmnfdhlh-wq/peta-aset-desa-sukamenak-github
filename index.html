@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="WebGIS Peta Aset Desa Sukamenak, Kecamatan Wanaraja, Kabupaten Garut."
+    >
+
+    <meta
+        name="author"
+        content="SPIG FPIPS UPI"
+    >
+
+    <title>WebGIS Peta Aset Desa Sukamenak</title>
+
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <!-- Font Awesome untuk ikon fasilitas -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- CSS WebGIS -->
+    <link
+        rel="stylesheet"
+        href="./style.css"
+    >
+</head>
+
+<body>
+
+    <!-- =====================================================
+         HEADER WEBGIS
+    ====================================================== -->
+
+    <header class="header">
+
+        <div class="header-logo-container">
+            <img
+                src="./assets/logo-garut.png"
+                alt="Logo Kabupaten Garut"
+                class="logo logo-garut"
+            >
+        </div>
+
+        <div class="header-title">
+            <h1>WebGIS Peta Aset Desa</h1>
+
+            <p>
+                Desa Sukamenak, Kecamatan Wanaraja,
+                Kabupaten Garut
+            </p>
+        </div>
+
+        <div class="header-logo-container">
+            <img
+                src="./assets/logo-spig.png"
+                alt="Logo SPIG FPIPS UPI"
+                class="logo logo-spig"
+            >
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         WADAH PETA
+    ====================================================== -->
+
+    <main class="map-container">
+
+        <div
+            id="map"
+            role="application"
+            aria-label="Peta interaktif aset Desa Sukamenak"
+        ></div>
+
+        <div
+            id="map-status"
+            class="map-status map-status-loading"
+        >
+            Memuat seluruh data spasial...
+        </div>
+
+    </main>
+
+
+    <noscript>
+        JavaScript harus diaktifkan untuk menjalankan WebGIS.
+    </noscript>
+
+
+    <!-- Leaflet JavaScript -->
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    ></script>
+
+    <!-- Konversi UTM ke WGS 84 -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/proj4@2.11.0/dist/proj4.js"
+    ></script>
+
+    <!-- JavaScript WebGIS -->
+    <script src="./app.js"></script>
+
+</body>
+</html>
