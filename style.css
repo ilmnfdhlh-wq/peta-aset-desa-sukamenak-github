@@ -1,0 +1,1017 @@
+/* =====================================================
+   PENGATURAN DASAR
+===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: #eef3f1;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =====================================================
+   HEADER WEBGIS
+===================================================== */
+
+.header {
+    min-height: 88px;
+    padding: 9px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    position: relative;
+    z-index: 1500;
+
+    background:
+        linear-gradient(
+            90deg,
+            #005f56,
+            #00897b,
+            #43a047
+        );
+
+    color: #ffffff;
+
+    box-shadow:
+        0 2px 10px
+        rgba(0, 0, 0, 0.28);
+}
+
+.header-logo-container {
+    width: 90px;
+    min-width: 90px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-title {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+.header-title h1 {
+    margin: 0;
+
+    font-size: 25px;
+    line-height: 1.2;
+    letter-spacing: 0.3px;
+}
+
+.header-title p {
+    margin: 5px 0 0;
+
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.logo {
+    display: block;
+
+    width: 68px;
+    height: 68px;
+    padding: 4px;
+
+    object-fit: contain;
+
+    background:
+        rgba(255, 255, 255, 0.97);
+
+    border-radius: 9px;
+
+    box-shadow:
+        0 2px 7px
+        rgba(0, 0, 0, 0.23);
+}
+
+.logo-spig {
+    width: 76px;
+}
+
+
+/* =====================================================
+   WADAH PETA
+===================================================== */
+
+.map-container {
+    position: relative;
+
+    flex: 1;
+    min-height: 0;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+
+    background: #dce6e3;
+}
+
+
+/* =====================================================
+   STATUS PEMUATAN
+===================================================== */
+
+.map-status {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    min-width: 290px;
+    max-width: calc(100% - 40px);
+
+    padding: 11px 18px;
+
+    border-radius: 7px;
+
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+
+    box-shadow:
+        0 3px 12px
+        rgba(0, 0, 0, 0.28);
+
+    z-index: 1400;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.map-status-loading {
+    background:
+        rgba(0, 105, 92, 0.95);
+}
+
+.map-status-success {
+    background:
+        rgba(46, 125, 50, 0.95);
+}
+
+.map-status-warning {
+    background:
+        rgba(239, 108, 0, 0.96);
+}
+
+.map-status-error {
+    background:
+        rgba(198, 40, 40, 0.96);
+}
+
+.map-status-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+/* =====================================================
+   KONTROL BASE MAP DAN LAYER DATA
+===================================================== */
+
+.custom-map-control {
+    position: relative;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+}
+
+.control-toggle {
+    min-width: 132px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 0 13px;
+
+    border: none;
+    border-radius: 8px;
+
+    background:
+        rgba(255, 255, 255, 0.97);
+
+    color: #00695c;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 3px 10px
+        rgba(0, 0, 0, 0.28);
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.control-toggle:hover {
+    background: #e3f3ef;
+}
+
+.control-toggle:active {
+    transform: scale(0.98);
+}
+
+.control-arrow {
+    margin-left: auto;
+
+    transition:
+        transform 0.25s ease;
+}
+
+.custom-map-control.open
+.control-arrow {
+    transform: rotate(180deg);
+}
+
+.control-panel {
+    width: 260px;
+    max-height: calc(100vh - 175px);
+
+    display: none;
+
+    position: absolute;
+    top: 49px;
+    right: 0;
+
+    overflow: hidden;
+
+    border-radius: 9px;
+
+    background:
+        rgba(255, 255, 255, 0.98);
+
+    box-shadow:
+        0 4px 15px
+        rgba(0, 0, 0, 0.3);
+}
+
+.custom-map-control.open
+.control-panel {
+    display: block;
+}
+
+.control-panel-header {
+    min-height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 9px 12px;
+
+    border-bottom:
+        2px solid #00897b;
+
+    color: #00695c;
+
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.control-close {
+    width: 29px;
+    height: 29px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #edf5f3;
+    color: #00695c;
+
+    cursor: pointer;
+}
+
+.control-close:hover {
+    background: #d7ebe6;
+}
+
+.control-options {
+    max-height:
+        calc(100vh - 240px);
+
+    padding: 8px 12px 12px;
+
+    overflow-y: auto;
+}
+
+.control-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin: 2px 0;
+    padding: 7px 6px;
+
+    border-radius: 5px;
+
+    color: #37474f;
+
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+.control-option:hover {
+    background: #e8f3f0;
+}
+
+.control-option input {
+    margin: 0;
+
+    accent-color: #00897b;
+}
+
+
+/* =====================================================
+   LEGENDA INTERAKTIF
+===================================================== */
+
+.legend-control {
+    position: relative;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+}
+
+.legend-toggle {
+    min-width: 150px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 0 13px;
+
+    border: none;
+    border-radius: 8px;
+
+    background:
+        rgba(255, 255, 255, 0.97);
+
+    color: #00695c;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 3px 10px
+        rgba(0, 0, 0, 0.28);
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.legend-toggle:hover {
+    background: #e3f3ef;
+}
+
+.legend-toggle:active {
+    transform: scale(0.98);
+}
+
+.legend-arrow {
+    margin-left: auto;
+
+    transition:
+        transform 0.25s ease;
+}
+
+.legend-control.open
+.legend-arrow {
+    transform: rotate(180deg);
+}
+
+.legend-panel {
+    width: 280px;
+    max-height: calc(100vh - 175px);
+
+    display: none;
+
+    position: absolute;
+    top: 49px;
+    left: 0;
+
+    overflow: hidden;
+
+    border-radius: 9px;
+
+    background:
+        rgba(255, 255, 255, 0.98);
+
+    box-shadow:
+        0 4px 15px
+        rgba(0, 0, 0, 0.3);
+}
+
+.legend-control.open
+.legend-panel {
+    display: block;
+}
+
+.legend-header {
+    min-height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 9px 12px;
+
+    border-bottom:
+        2px solid #00897b;
+
+    color: #00695c;
+
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.legend-close {
+    width: 29px;
+    height: 29px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #edf5f3;
+    color: #00695c;
+
+    cursor: pointer;
+}
+
+.legend-close:hover {
+    background: #d7ebe6;
+}
+
+.legend-content {
+    max-height:
+        calc(100vh - 240px);
+
+    padding: 5px 13px 14px;
+
+    overflow-y: auto;
+}
+
+.legend-section {
+    margin-top: 13px;
+}
+
+.legend-section-title {
+    margin-bottom: 7px;
+
+    color: #37474f;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin: 7px 0;
+
+    color: #37474f;
+
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   SIMBOL TITIK ASET
+===================================================== */
+
+.asset-div-icon {
+    border: none;
+    background: transparent;
+}
+
+.asset-marker {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border:
+        3px solid #ffffff;
+
+    border-radius: 50%;
+
+    color: #ffffff;
+
+    font-size: 17px;
+
+    box-shadow:
+        0 2px 8px
+        rgba(0, 0, 0, 0.45);
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.asset-marker:hover {
+    transform: scale(1.2);
+
+    box-shadow:
+        0 3px 11px
+        rgba(0, 0, 0, 0.55);
+}
+
+.asset-ibadah {
+    background: #2e7d32;
+}
+
+.asset-kesehatan {
+    background: #d32f2f;
+}
+
+.asset-olahraga {
+    background: #ef6c00;
+}
+
+.asset-pemerintahan {
+    background: #6a1b9a;
+}
+
+.asset-pendidikan {
+    background: #1565c0;
+}
+
+.asset-pemakaman {
+    background: #424242;
+}
+
+.asset-lainnya {
+    background: #00897b;
+}
+
+.legend-icon {
+    width: 25px;
+    height: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border:
+        2px solid #ffffff;
+
+    border-radius: 50%;
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    box-shadow:
+        0 1px 4px
+        rgba(0, 0, 0, 0.35);
+}
+
+
+/* =====================================================
+   SIMBOL LEGENDA GARIS DAN POLIGON
+===================================================== */
+
+.legend-line {
+    width: 35px;
+    height: 0;
+
+    flex-shrink: 0;
+
+    border-top:
+        4px solid #ff0000;
+}
+
+.legend-line-dashed {
+    border-top-style: dashed;
+}
+
+.legend-boundary {
+    width: 35px;
+    height: 21px;
+
+    flex-shrink: 0;
+
+    border:
+        3px dashed #ff0000;
+
+    background: transparent;
+}
+
+.legend-box {
+    width: 25px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+    border:
+        1px solid
+        rgba(0, 0, 0, 0.55);
+}
+
+
+/* =====================================================
+   POPUP
+===================================================== */
+
+.leaflet-popup-content-wrapper {
+    border-radius: 9px;
+
+    box-shadow:
+        0 4px 17px
+        rgba(0, 0, 0, 0.3);
+}
+
+.leaflet-popup-content {
+    margin: 13px 15px;
+
+    line-height: 1.4;
+}
+
+.popup-feature {
+    width: 100%;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+}
+
+.popup-feature-title {
+    margin: 0;
+    padding: 0 0 9px;
+
+    border-bottom:
+        3px solid #00897b;
+
+    color: #00695c;
+
+    font-size: 17px;
+    line-height: 1.3;
+}
+
+.popup-table-wrapper {
+    max-height: 340px;
+
+    margin-top: 8px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    border:
+        1px solid #d9e3e0;
+
+    border-radius: 5px;
+}
+
+.popup-feature-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 12px;
+}
+
+.popup-feature-table
+tr:nth-child(even) {
+    background: #edf6f3;
+}
+
+.popup-feature-table
+tr:hover {
+    background: #d9eee8;
+}
+
+.popup-feature-table td {
+    padding: 7px;
+
+    border-bottom:
+        1px solid #d9e3e0;
+
+    vertical-align: top;
+}
+
+.popup-feature-table
+tr:last-child td {
+    border-bottom: none;
+}
+
+.popup-label {
+    width: 42%;
+
+    color: #263238;
+
+    font-weight: bold;
+}
+
+.popup-value {
+    width: 58%;
+
+    color: #455a64;
+
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================================
+   POPUP KOORDINAT
+===================================================== */
+
+.popup-koordinat {
+    min-width: 190px;
+
+    font-size: 12px;
+}
+
+.popup-koordinat strong {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #00695c;
+
+    font-size: 14px;
+}
+
+.popup-koordinat table {
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+.popup-koordinat td {
+    padding: 3px;
+}
+
+
+/* =====================================================
+   TOOLTIP
+===================================================== */
+
+.leaflet-tooltip {
+    padding: 6px 9px;
+
+    border: none;
+    border-radius: 5px;
+
+    background:
+        rgba(0, 82, 75, 0.95);
+
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    box-shadow:
+        0 2px 7px
+        rgba(0, 0, 0, 0.28);
+}
+
+.leaflet-tooltip-top::before {
+    border-top-color:
+        rgba(0, 82, 75, 0.95);
+}
+
+
+/* =====================================================
+   KONTROL LEAFLET
+===================================================== */
+
+.leaflet-control-zoom {
+    border: none !important;
+    border-radius: 7px !important;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 2px 8px
+        rgba(0, 0, 0, 0.25);
+}
+
+.leaflet-control-zoom a {
+    color: #00695c;
+}
+
+.leaflet-control-scale-line {
+    border-color: #333333;
+
+    background:
+        rgba(255, 255, 255, 0.87);
+
+    color: #222222;
+
+    font-size: 11px;
+}
+
+.leaflet-control-attribution {
+    font-size: 9px;
+
+    background:
+        rgba(255, 255, 255, 0.84)
+        !important;
+}
+
+
+/* =====================================================
+   RESPONSIVE TABLET
+===================================================== */
+
+@media screen and (max-width: 768px) {
+    .header {
+        min-height: 74px;
+        padding: 7px 10px;
+        gap: 8px;
+    }
+
+    .header-logo-container {
+        width: 65px;
+        min-width: 65px;
+    }
+
+    .logo {
+        width: 55px;
+        height: 55px;
+    }
+
+    .logo-spig {
+        width: 61px;
+    }
+
+    .header-title h1 {
+        font-size: 19px;
+    }
+
+    .header-title p {
+        font-size: 11px;
+    }
+
+    .control-toggle {
+        min-width: 110px;
+        height: 39px;
+
+        font-size: 11px;
+    }
+
+    .control-panel {
+        width: 225px;
+    }
+
+    .legend-toggle {
+        min-width: 128px;
+        height: 39px;
+
+        font-size: 11px;
+    }
+
+    .legend-panel {
+        width: 240px;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE TELEPON
+===================================================== */
+
+@media screen and (max-width: 480px) {
+    .header {
+        min-height: 66px;
+        padding: 6px 7px;
+    }
+
+    .header-logo-container {
+        width: 49px;
+        min-width: 49px;
+    }
+
+    .logo {
+        width: 44px;
+        height: 44px;
+        padding: 3px;
+    }
+
+    .logo-spig {
+        width: 47px;
+    }
+
+    .header-title h1 {
+        font-size: 15px;
+    }
+
+    .header-title p {
+        margin-top: 3px;
+
+        font-size: 9px;
+    }
+
+    .map-status {
+        top: 10px;
+
+        min-width: 230px;
+
+        font-size: 11px;
+    }
+
+    .control-toggle {
+        min-width: 44px;
+        width: 44px;
+
+        padding: 0;
+    }
+
+    .control-toggle span,
+    .control-arrow {
+        display: none;
+    }
+
+    .control-panel {
+        width:
+            min(
+                245px,
+                calc(100vw - 30px)
+            );
+    }
+
+    .legend-toggle {
+        min-width: 44px;
+        width: 44px;
+
+        padding: 0;
+    }
+
+    .legend-toggle span,
+    .legend-arrow {
+        display: none;
+    }
+
+    .legend-panel {
+        width:
+            min(
+                270px,
+                calc(100vw - 30px)
+            );
+    }
+}
